@@ -39,7 +39,7 @@ const Skills = () => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
           {skillCategories.map((category, index) => (
-            <Card key={index} className="hover:shadow-elegant transition-all duration-300 hover:scale-[1.05]">
+            <Card key={index} className="hover:shadow-card transition-all duration-300 hover:scale-[1.05]">
               <CardContent className="p-6">
                 <div className="flex flex-col items-center text-center space-y-4">
                   <div className="p-4 rounded-full bg-primary/10">
@@ -52,7 +52,7 @@ const Skills = () => {
                     {category.skills.map((skill, idx) => (
                       <span
                         key={idx}
-                        className="px-3 py-1 bg-secondary/50 text-secondary-foreground rounded-full text-xs font-medium"
+                        className="px-3 py-1 bg-muted dark:bg-zinc-900 text-foreground border border-border rounded-full text-xs font-medium"
                       >
                         {skill}
                       </span>

@@ -4,21 +4,47 @@ import { Github, Linkedin, Mail, Download, ExternalLink } from "lucide-react";
 import profileImage from "@/assets/rajesh-profile.jpg";
 import profileImage2 from "@/assets/r6.jpg";
 const Hero = () => {
-  const [currentTagline, setCurrentTagline] = useState(0);
-  
-  const taglines = [
-    "AI/ML Enthusiast",
-    "Data Science Intern", 
-    "Problem Solver",
-    "Future Innovator"
+  const roles = [
+    "Python Developer",
+    "Backend Developer",
+    "AI/ML Engineer",
+    "Data Scientist"
   ];
+  
+  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+  const [currentText, setCurrentText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [typingSpeed, setTypingSpeed] = useState(150);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTagline((prev) => (prev + 1) % taglines.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, [taglines.length]);
+    const handleType = () => {
+      const fullText = roles[currentRoleIndex];
+      if (!isDeleting) {
+        // Typing
+        setCurrentText(fullText.substring(0, currentText.length + 1));
+        setTypingSpeed(80);
+
+        if (currentText === fullText) {
+          // Pause before deleting
+          setTypingSpeed(2000);
+          setIsDeleting(true);
+        }
+      } else {
+        // Deleting
+        setCurrentText(fullText.substring(0, currentText.length - 1));
+        setTypingSpeed(40);
+
+        if (currentText === "") {
+          setIsDeleting(false);
+          setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
+          setTypingSpeed(500);
+        }
+      }
+    };
+
+    const timer = setTimeout(handleType, typingSpeed);
+    return () => clearTimeout(timer);
+  }, [currentText, isDeleting, currentRoleIndex, typingSpeed]);
 
   const floatingIcons = [
     { icon: Github, position: "top-20 right-20", delay: "0s" },
@@ -52,14 +78,14 @@ const Hero = () => {
                   Tarigonda Rajesh
                 </span>
               </h1>
-              <div className="h-8 flex items-center justify-center lg:justify-start">
-                <span className="text-xl md:text-2xl text-white/90 font-medium">
-                  {taglines[currentTagline]}
+              <div className="h-10 flex items-center justify-center lg:justify-start text-xl md:text-2xl text-white/90 font-medium">
+                <span>Specialized as a&nbsp;</span>
+                <span className="text-primary font-semibold border-r-2 border-primary pr-1 min-h-[1.2em] inline-block">
+                  {currentText}
                 </span>
               </div>
               <p className="text-white/80 text-lg max-w-2xl">
-                Engineering student specializing in AI &amp; ML, expected to graduate in 2026. 
-                Passionate about creating innovative solutions and contributing to dynamic teams.
+                I design and build high-performance backend systems, robust REST APIs, and state-of-the-art machine learning models using Python, Django, FastAPI, PyTorch, and NLP.
               </p>
             </div>
 
@@ -67,7 +93,7 @@ const Hero = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Button 
                 size="lg" 
-                className="bg-white text-accent hover:bg-white/90 hover:scale-105 transition-all shadow-float"
+                className="bg-primary text-white hover:bg-primary/90 hover:scale-105 transition-all shadow-float"
                 onClick={() => document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 <ExternalLink className="mr-2" size={20} />
@@ -75,7 +101,7 @@ const Hero = () => {
               </Button>
               <Button 
                 size="lg"
-                className="bg-white text-accent hover:bg-white/90 hover:scale-105 transition-all shadow-float"
+                className="bg-white dark:bg-zinc-900 text-foreground border border-border hover:bg-muted hover:scale-105 transition-all shadow-soft"
                 asChild
               >
                 <a href="/Rajesh_ Resume.pdf" download="Tarigonda_Rajesh_Resume.pdf">
@@ -85,7 +111,7 @@ const Hero = () => {
               </Button>
               <Button 
                 size="lg" 
-                className="bg-white text-accent hover:bg-white/90 hover:scale-105 transition-all shadow-float"
+                className="bg-white dark:bg-zinc-900 text-foreground border border-border hover:bg-muted hover:scale-105 transition-all shadow-soft"
                 onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 <Mail className="mr-2" size={20} />
@@ -132,8 +158,8 @@ const Hero = () => {
               </div>
               
               {/* Floating Info Card */}
-              <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm rounded-lg p-4 shadow-card animate-pulse-glow">
-                <div className="text-sm font-semibold text-accent">AI/ML Engineer</div>
+              <div className="absolute bottom-4 right-4 bg-white/95 dark:bg-black/90 border border-black/5 dark:border-white/10 backdrop-blur-sm rounded-lg p-4 shadow-card animate-pulse-glow">
+                <div className="text-sm font-bold text-primary">AI/ML Engineer</div>
                 <div className="text-xs text-muted-foreground">Available for Internships</div>
                 <div className="flex items-center mt-2">
                   <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>

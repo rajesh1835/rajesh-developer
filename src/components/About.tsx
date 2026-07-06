@@ -1,4 +1,4 @@
-import { GraduationCap, Calendar, Award } from "lucide-react";
+import { GraduationCap, Calendar, Award, Cpu, Database, Activity } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 const About = () => {
   const education = [{
@@ -41,17 +41,35 @@ const About = () => {
             {/* Quick Stats */}
             <div className="grid grid-cols-2 gap-4 mt-8">
               <Card className="bg-gradient-card border-0 shadow-soft">
-                <CardContent className="p-6 text-center">
-                  <Award className="w-8 h-8 text-primary mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-foreground">8.6</div>
-                  <div className="text-sm text-muted-foreground">Current CGPA</div>
+                <CardContent className="p-5 text-center flex flex-col items-center">
+                  <Award className="w-6 h-6 text-primary mb-2" />
+                  <span className="text-xl font-bold text-foreground">3+</span>
+                  <span className="text-xs font-semibold text-foreground mt-0.5">Years Experience</span>
+                  <span className="text-[10px] text-muted-foreground mt-1 leading-normal">Developing enterprise python backends.</span>
                 </CardContent>
               </Card>
               <Card className="bg-gradient-card border-0 shadow-soft">
-                <CardContent className="p-6 text-center">
-                  <Calendar className="w-8 h-8 text-secondary mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-foreground">2026</div>
-                  <div className="text-sm text-muted-foreground">Expected Graduation</div>
+                <CardContent className="p-5 text-center flex flex-col items-center">
+                  <Cpu className="w-6 h-6 text-primary mb-2" />
+                  <span className="text-xl font-bold text-foreground">20+</span>
+                  <span className="text-xs font-semibold text-foreground mt-0.5">Systems Built</span>
+                  <span className="text-[10px] text-muted-foreground mt-1 leading-normal">APIs, data miners, predictive models.</span>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-card border-0 shadow-soft">
+                <CardContent className="p-5 text-center flex flex-col items-center">
+                  <Activity className="w-6 h-6 text-primary mb-2" />
+                  <span className="text-xl font-bold text-foreground">94%</span>
+                  <span className="text-xs font-semibold text-foreground mt-0.5">Model Accuracy</span>
+                  <span className="text-[10px] text-muted-foreground mt-1 leading-normal">Average prediction success in projects.</span>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-card border-0 shadow-soft">
+                <CardContent className="p-5 text-center flex flex-col items-center">
+                  <Database className="w-6 h-6 text-primary mb-2" />
+                  <span className="text-xl font-bold text-foreground">99.9%</span>
+                  <span className="text-xs font-semibold text-foreground mt-0.5">API Uptime</span>
+                  <span className="text-[10px] text-muted-foreground mt-1 leading-normal">Maintained through robust server logic.</span>
                 </CardContent>
               </Card>
             </div>

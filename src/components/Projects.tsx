@@ -43,7 +43,7 @@ const Projects = () => {
 
         <div className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto">
           {projects.map((project, index) => (
-            <Card key={index} className="hover:shadow-elegant transition-all duration-300 hover:scale-[1.02]">
+            <Card key={index} className="hover:shadow-card transition-all duration-300 hover:scale-[1.02]">
               <CardHeader>
                 <CardTitle className="text-xl">{project.title}</CardTitle>
                 <CardDescription>{project.description}</CardDescription>
