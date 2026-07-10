@@ -1,109 +1,154 @@
-import { GraduationCap, Calendar, Award, Cpu, Database, Activity } from "lucide-react";
+import {
+  Code2,
+  Server,
+  Database,
+  Wrench,
+} from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+
 const About = () => {
-  const education = [{
-    degree: "B.Tech – Computer Science Engineering (AI&ML)",
-    institution: "Sri Venkateswara College of Engineering and Technology, Chittoor",
-    duration: "Nov 2022 – July 2026",
-    grade: "CGPA: 8.6",
-    status: "current"
-  }, {
-    degree: "Intermediate – MPC",
-    institution: "Sri Chaitanya Junior College, Tirupathi",
-    duration: "Jan 2020 – Apr 2022",
-    grade: "Percentage: 88.83%",
-    status: "completed"
-  }];
-  return <section id="about" className="py-20 bg-background">
+  return (
+    <section id="about" className="py-20 bg-background">
       <div className="container mx-auto px-4">
+        {/* Heading */}
         <div className="text-center mb-16">
+          <span className="text-primary font-semibold text-xs tracking-widest uppercase mb-2 block">
+            About Me
+          </span>
+
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            About <span className="text-primary">Me</span>
+            Passionate Full Stack Developer
           </h2>
-          <div className="w-24 h-1 bg-gradient-button mx-auto"></div>
+
+          <p className="max-w-2xl mx-auto text-muted-foreground leading-relaxed">
+            Building scalable backend systems, modern web applications, and
+            user-friendly interfaces while continuously learning new
+            technologies.
+          </p>
+
+          <div className="w-24 h-1 bg-gradient-button mx-auto mt-6"></div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Bio Section */}
-          <div className="space-y-6">
-            <h3 className="text-2xl font-semibold text-foreground mb-4">Who I Am</h3>
+        <div className="grid lg:grid-cols-12 gap-12 items-center max-w-6xl mx-auto">
+          {/* About Content */}
+          <div className="lg:col-span-7 space-y-6">
+            <h3 className="text-2xl font-semibold text-foreground">
+              Who I Am
+            </h3>
+
             <p className="text-muted-foreground leading-relaxed text-lg">
-              A highly motivated Engineering student specializing in{" "}
-              <span className="text-primary font-semibold">Artificial Intelligence and Machine Learning</span>, 
-              expected to graduate in 2026. Eager to apply and develop my skills in this rapidly evolving field.
+              I'm a <span className="text-primary font-semibold">Computer Science Engineering graduate</span> specializing in Artificial Intelligence &
+              Machine Learning, with a strong passion for
+              <span className="text-primary font-semibold">
+                {" "}Full Stack Development
+              </span>.
             </p>
+
             <p className="text-muted-foreground leading-relaxed">
-              My coursework has provided a strong foundation in AI and ML principles, and I am keen on 
-              contributing to innovative projects. I am also interested in exploring opportunities to 
-              enhance my practical knowledge and contribute to a dynamic team.
+              I enjoy building complete web applications—from designing clean,
+              responsive user interfaces to developing secure backend services,
+              REST APIs, and database-driven systems. My focus is on writing
+              clean, maintainable, and scalable code.
             </p>
-            
-            {/* Quick Stats */}
-            <div className="grid grid-cols-2 gap-4 mt-8">
-              <Card className="bg-gradient-card border-0 shadow-soft">
-                <CardContent className="p-5 text-center flex flex-col items-center">
-                  <Award className="w-6 h-6 text-primary mb-2" />
-                  <span className="text-xl font-bold text-foreground">3+</span>
-                  <span className="text-xs font-semibold text-foreground mt-0.5">Years Experience</span>
-                  <span className="text-[10px] text-muted-foreground mt-1 leading-normal">Developing enterprise python backends.</span>
-                </CardContent>
-              </Card>
-              <Card className="bg-gradient-card border-0 shadow-soft">
-                <CardContent className="p-5 text-center flex flex-col items-center">
-                  <Cpu className="w-6 h-6 text-primary mb-2" />
-                  <span className="text-xl font-bold text-foreground">20+</span>
-                  <span className="text-xs font-semibold text-foreground mt-0.5">Systems Built</span>
-                  <span className="text-[10px] text-muted-foreground mt-1 leading-normal">APIs, data miners, predictive models.</span>
-                </CardContent>
-              </Card>
-              <Card className="bg-gradient-card border-0 shadow-soft">
-                <CardContent className="p-5 text-center flex flex-col items-center">
-                  <Activity className="w-6 h-6 text-primary mb-2" />
-                  <span className="text-xl font-bold text-foreground">94%</span>
-                  <span className="text-xs font-semibold text-foreground mt-0.5">Model Accuracy</span>
-                  <span className="text-[10px] text-muted-foreground mt-1 leading-normal">Average prediction success in projects.</span>
-                </CardContent>
-              </Card>
-              <Card className="bg-gradient-card border-0 shadow-soft">
-                <CardContent className="p-5 text-center flex flex-col items-center">
-                  <Database className="w-6 h-6 text-primary mb-2" />
-                  <span className="text-xl font-bold text-foreground">99.9%</span>
-                  <span className="text-xs font-semibold text-foreground mt-0.5">API Uptime</span>
-                  <span className="text-[10px] text-muted-foreground mt-1 leading-normal">Maintained through robust server logic.</span>
-                </CardContent>
-              </Card>
-            </div>
+
+            <p className="text-muted-foreground leading-relaxed">
+              My primary tech stack includes Python, Flask, FastAPI, React,
+              JavaScript, Tailwind CSS, MySQL, PostgreSQL, and MongoDB. I also
+              have academic experience in Machine Learning and Data Analysis,
+              which helps me build intelligent, data-driven applications.
+            </p>
           </div>
 
-          {/* Education Timeline */}
-          <div className="space-y-6">
-            <h3 className="text-2xl font-semibold text-foreground mb-6">Education</h3>
-            <div className="space-y-6">
-              {education.map((edu, index) => <Card key={index} className="bg-gradient-card border-0 shadow-soft hover:shadow-card transition-all">
-                  <CardContent className="p-6">
-                    <div className="flex items-start space-x-4">
-                      <div className={`w-3 h-3 rounded-full mt-2 ${edu.status === 'current' ? 'bg-primary animate-pulse' : 'bg-secondary'}`}></div>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                          <GraduationCap className="w-5 h-5 text-primary" />
-                          <span className={`text-xs px-2 py-1 rounded-full ${edu.status === 'current' ? 'bg-primary/10 text-primary' : 'bg-secondary/10 text-secondary'}`}>
-                            {edu.status === 'current' ? 'In Progress' : 'Completed'}
-                          </span>
-                        </div>
-                        <h4 className="font-semibold text-foreground mb-1">{edu.degree}</h4>
-                        <p className="text-muted-foreground text-sm mb-2">{edu.institution}</p>
-                        <div className="flex justify-between items-center">
-                          <span className="text-sm text-muted-foreground">{edu.duration}</span>
-                          <span className="text-sm font-medium text-primary">{edu.grade}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>)}
-            </div>
+          {/* Skill Cards */}
+          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+            {/* Backend */}
+            <Card className="bg-gradient-card border-0 shadow-soft hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="p-5 text-center flex flex-col items-center">
+                <Server className="w-7 h-7 text-primary mb-3" />
+
+                <span className="text-lg font-bold text-foreground">
+                  Backend
+                </span>
+
+                <span className="text-xs font-semibold text-primary mt-1">
+                  Python Development
+                </span>
+
+                <span className="text-[11px] text-muted-foreground mt-2 leading-relaxed">
+                  Flask • FastAPI
+                  <br />
+                  REST APIs
+                </span>
+              </CardContent>
+            </Card>
+
+            {/* Frontend */}
+            <Card className="bg-gradient-card border-0 shadow-soft hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="p-5 text-center flex flex-col items-center">
+                <Code2 className="w-7 h-7 text-primary mb-3" />
+
+                <span className="text-lg font-bold text-foreground">
+                  Frontend
+                </span>
+
+                <span className="text-xs font-semibold text-primary mt-1">
+                  Modern UI
+                </span>
+
+                <span className="text-[11px] text-muted-foreground mt-2 leading-relaxed">
+                  React • JavaScript
+                  <br />
+                  Tailwind CSS
+                </span>
+              </CardContent>
+            </Card>
+
+            {/* Database */}
+            <Card className="bg-gradient-card border-0 shadow-soft hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="p-5 text-center flex flex-col items-center">
+                <Database className="w-7 h-7 text-primary mb-3" />
+
+                <span className="text-lg font-bold text-foreground">
+                  Database
+                </span>
+
+                <span className="text-xs font-semibold text-primary mt-1">
+                  Data Management
+                </span>
+
+                <span className="text-[11px] text-muted-foreground mt-2 leading-relaxed">
+                  MySQL
+                  <br />
+                  PostgreSQL • MongoDB
+                </span>
+              </CardContent>
+            </Card>
+
+            {/* Tools */}
+            <Card className="bg-gradient-card border-0 shadow-soft hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+              <CardContent className="p-5 text-center flex flex-col items-center">
+                <Wrench className="w-7 h-7 text-primary mb-3" />
+
+                <span className="text-lg font-bold text-foreground">
+                  Tools
+                </span>
+
+                <span className="text-xs font-semibold text-primary mt-1">
+                  Development
+                </span>
+
+                <span className="text-[11px] text-muted-foreground mt-2 leading-relaxed">
+                  Git • GitHub
+                  <br />
+                  Docker • Postman
+                </span>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default About;
