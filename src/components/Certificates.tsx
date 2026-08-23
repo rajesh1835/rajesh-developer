@@ -1,42 +1,36 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Award, ExternalLink } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Award, ExternalLink, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const certificates = [
   {
-    title: "Deep Learning Specialization",
-    issuer: "Coursera & DeepLearning.AI",
-    date: "Dec 2024",
-    credentialId: "DL-9382-AI",
-    link: "https://coursera.org/verify/specialization/deeplearning"
+    title: "Python Course for Beginners – Mastering the Essentials",
+    issuer: "Scaler Topics",
+    date: "20 April 2025",
+    grade: "Course Completed",
+    link: "https://www.scaler.com/topics/"
   },
   {
-    title: "Google IT Automation with Python",
-    issuer: "Coursera & Google",
-    date: "Aug 2024",
-    credentialId: "GOOG-PY-7729",
-    link: "https://coursera.org/verify/professional-cert/google-it-automation"
+    title: "Data Engineering Foundation",
+    issuer: "L&T EduTech / CollegeConnect Programme",
+    date: "Apr 2024 – Aug 2024",
+    grade: "First Class, A+",
+    link: "https://lntedutech.com/"
   },
   {
-    title: "Machine Learning (Stanford)",
-    issuer: "Coursera & Stanford University",
-    date: "June 2024",
-    credentialId: "STAN-ML-1835",
-    link: "https://coursera.org/verify/machine-learning"
-  },
-  {
-    title: "Python for Data Science",
-    issuer: "IBM & Cognitive Class",
-    date: "Feb 2024",
-    credentialId: "IBM-PYDS-004",
-    link: "https://cognitiveclass.ai/courses/python-for-data-science"
+    title: "Programming for Data Analytics (Python)",
+    issuer: "L&T EduTech / CollegeConnect Programme",
+    date: "Nov 2023 – Mar 2024",
+    grade: "First Class, B",
+    link: "https://lntedutech.com/"
   }
 ];
 
 const Certificates = () => {
   return (
-    <section id="certificates" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
+    <section id="certificates" className="py-20 bg-muted/30 relative overflow-hidden">
+      <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-12">
           <span className="text-primary font-semibold text-xs tracking-widest uppercase mb-2 block">
             Achievements
@@ -49,30 +43,40 @@ const Certificates = () => {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {certificates.map((cert, index) => (
-            <Card key={index} className="hover:shadow-card transition-all duration-300 hover:scale-[1.03] flex flex-col justify-between">
+            <Card key={index} className="hover:shadow-card transition-all duration-300 hover:scale-[1.02] flex flex-col justify-between border-border/80 bg-card/70 backdrop-blur-sm">
               <CardHeader className="pb-4">
-                <div className="p-3 rounded-lg bg-primary/10 w-fit mb-3">
-                  <Award className="text-primary" size={24} />
+                <div className="flex items-center justify-between mb-3">
+                  <div className="p-3 rounded-lg bg-primary/10 w-fit text-primary">
+                    <Award size={24} />
+                  </div>
+                  {cert.grade && (
+                    <Badge variant="secondary" className="text-[11px] font-medium bg-primary/10 text-primary border border-primary/20">
+                      {cert.grade}
+                    </Badge>
+                  )}
                 </div>
-                <CardTitle className="text-lg font-bold leading-snug">{cert.title}</CardTitle>
-                <CardDescription className="text-xs font-semibold text-primary/80 mt-1">{cert.issuer}</CardDescription>
+                <CardTitle className="text-lg font-bold leading-snug text-foreground">{cert.title}</CardTitle>
+                <CardDescription className="text-xs font-semibold text-primary/90 mt-1">{cert.issuer}</CardDescription>
               </CardHeader>
               <CardContent className="pt-0 flex flex-col gap-4">
-                <div className="text-xs text-muted-foreground">
-                  <div className="flex justify-between mb-1">
+                <div className="text-xs text-muted-foreground bg-muted/40 p-3 rounded-lg border border-border/40 space-y-1.5">
+                  <div className="flex justify-between items-center">
                     <span>Issued:</span>
                     <span className="font-medium text-foreground">{cert.date}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span>Credential ID:</span>
-                    <span className="font-mono text-[10px] text-foreground">{cert.credentialId}</span>
+                  <div className="flex justify-between items-center">
+                    <span>Status:</span>
+                    <span className="font-medium text-emerald-500 flex items-center gap-1">
+                      <CheckCircle size={12} />
+                      Verified
+                    </span>
                   </div>
                 </div>
-                <Button variant="outline" size="sm" className="w-full text-xs" asChild>
+                <Button variant="outline" size="sm" className="w-full text-xs hover:bg-primary hover:text-primary-foreground transition-colors" asChild>
                   <a href={cert.link} target="_blank" rel="noopener noreferrer">
-                    Verify Credential
+                    View Certificate
                     <ExternalLink size={12} className="ml-1.5" />
                   </a>
                 </Button>
